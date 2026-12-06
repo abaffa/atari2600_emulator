@@ -979,7 +979,8 @@ void step6502(void)
 	(*addrtable[opcode]) ();
 	(*optable[opcode]) ();
 	clockticks6502 += ticktable[opcode];
-	//if (penaltyop && penaltyaddr) clockticks6502++;
+	if (penaltyop && penaltyaddr)
+		clockticks6502++;		// page crossing (as in exec6502)
 	clockgoal6502 = clockticks6502;
 
 	instructions++;
